@@ -1,0 +1,70 @@
+Build a full-stack pharmacy SaaS app "PharmaFlow". React 18 (Vite + Tailwind), Node/Express, MySQL, Firebase Auth (email/password + Google SSO). Store logos as base64 data URLs.
+
+═══ AUTH ═══
+
+- Login: email/password + Google SSO. Redirect based on role/branch setup status.
+- Register: Google SSO only.
+- Role Select: Owner → setup page. Employee → enter invite code → join branch.
+- Setup: business name, phone, address, currency, tax rate.
+
+═══ LAYOUT ═══
+
+Sidebar (16 items: Dashboard, Branches, Medicines, Inventory, POS Billing, Sales, Purchases, Customers, Suppliers, Doctors, Accounting, Employees, Team, Reports, Settings, Subscription). Mobile-responsive hamburger. Top bar: subscription badge, dark mode toggle, user avatar. Role-based nav (no Branches/Team/Subscription for employees). Lock icons on plan-gated features. Dark/Light mode with localStorage.
+
+═══ PAGES ═══
+
+1. Dashboard — 4 KPI cards (Medicines, Customers, Suppliers, Invoices), branch-scoped.
+
+2. Branches — CRUD (name, code, address, city, state, phone, email, manager), per-branch stats, search, pagination.
+
+3. Medicines — Table (name, barcode, HSN, stock with color warnings, MRP, selling price, expiry red/amber, batch). Catalog search form, multi-batch entry per medicine. Delete with confirmation.
+
+4. Inventory — KPIs (SKUs, low stock, expiring, expired). Stock table with colored bars (green≥50, amber≥20, orange≥10, red<10). Alerts tab. Stock adjustment modal (+/- amount + reason). Prevents negative stock.
+
+5. POS Billing — Debounced medicine search. Cart with qty controls. Stock validation. Customer search or add inline. Per-item GST, flat discount. Summary (subtotal, tax, discount, total). Invoice limit check. Checkout creates sale + atomic stock decrement. Print-ready invoice.
+
+6. Sales — Table (date, customer, items, subtotal, discount, tax, total). Search, date filter (default today), expandable rows, pagination.
+
+7. Purchases — Table (date, supplier, items, total). Expandable rows. New purchase: supplier dropdown + inline create supplier, medicine search, multi-row items. Create increments stock, delete reverses stock. Pagination.
+
+8. Customers — CRUD (name, phone, email, address, gender, branch). Search, pagination.
+
+9. Suppliers — CRUD (company, contact, phone, email, address). Search, pagination.
+
+10. Doctors — CRUD (name, branch, qualification, phone, registration, fee). Branch filter, search, soft delete.
+
+11. Accounting — KPIs (revenue, income, expenses, profit). Bar chart (6 months income vs expenses). Income/Expenses tabs with tables + add modals.
+
+12. Employees — List with pay/edit/delete. Payment history tab. Add/edit/pay modals. Delete cascades. Monthly salary total.
+
+13. Team — Branch cards, invite list with status. Send invite (email + branch → token). Copy code, delete invites, 7-day expiry.
+
+14. Reports — Sales trend area chart (30 days), monthly P&L bar chart (6 months), revenue by category pie chart, top 10 medicines.
+
+15. Settings — General (name, currency, tax, logo upload), Users (list + role update), Categories (add/delete), Appearance (theme selector).
+
+16. Subscription — Plan banner (status, days left). 3 plan cards with upgrade. Cancel. Invoice history. Trial warning. Usage stats.
+
+═══ LANDING ═══
+
+Hero, trusted logos, product tabs (4), features grid (6), why choose us, pricing (3 plans), testimonials (3), FAQ accordion, CTA, footer.
+
+═══ PLAN ENFORCEMENT ═══
+
+PlanGuard wraps gated features (accounting, employees, reports, settings → pro). Invoice limit on checkout. Auto-expiration. Lock icons.
+
+═══ API ═══
+
+All under /api: categories CRUD, catalog search+alternatives, medicines CRUD+search, inventory CRUD+batch+adjust, sales list+checkout, customers CRUD+search, suppliers CRUD, doctors CRUD, branches CRUD+stats, employees CRUD+salary_payments, accounting income/expense CRUD, reports (sales-trend, category-sales, top-medicines, monthly-summary), plans list, subscription (get, upgrade, cancel, invoices, usage), profiles (get by uid, list, update role), settings get/update, dashboard, invites (CRUD, validate, accept).
+
+═══ COMPONENTS ═══
+
+Table, Modal, Confirm, SearchInput, Pagination, Empty, Spinner, Toast, PlanGuard.
+
+═══ LOGIC ═══
+
+GST per-item tax, atomic stock ops, purchase stock reversal, medicine alternatives by composition, dual search (inventory+medicines), invite tokens (64-char, 7-day), role-based access, branch filtering, 30-day expiry alerts, subscription auto-expiration.
+
+═══ DESIGN ═══
+
+Dark-first, slate backgrounds, teal-emerald primary gradient, indigo-blue secondary, glass-morphism cards, smooth transitions, Indian pharmacy context (INR, GST, Schedule H/H1, CDSCO).

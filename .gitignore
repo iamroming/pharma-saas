@@ -1,0 +1,29 @@
+# dependencies
+node_modules/
+server/node
+
+# environment variables
+.env
+server/.env
+
+# build output
+dist/
+build/
+
+# logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Supabase
+supabase/.temp/
+
+# embedded repos
+homeopathy/
